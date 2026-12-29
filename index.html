@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TRADELOG PRO</title><meta name="claude:search" content="A trading journal dashboard. Import trades from CSV, review profit and loss charts, trade history and a calendar, and export reports. Dark graphite and neon pink design."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"><script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script><script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-3{bottom:.75rem}.right-0{right:0}.right-3{right:.75rem}.top-12{top:3rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-auto{margin-right:auto}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-full{height:100%}.max-h-56{max-height:14rem}.max-h-\[85vh\]{max-height:85vh}.min-h-full{min-height:100%}.w-64{width:16rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[10rem\]{min-width:10rem}.min-w-\[220px\]{min-width:220px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-content-center{place-content:center}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.\!p-3{padding:.75rem!important}.\!p-4{padding:1rem!important}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pr-2{padding-right:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.underline{text-decoration-line:underline}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:text-pink-500:hover{--tw-text-opacity:1;color:rgb(236 72 153/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:sticky{position:sticky}.md\:top-0{top:0}.md\:col-span-2{grid-column:span 2/span 2}.md\:mb-8{margin-bottom:2rem}.md\:flex{display:flex}.md\:hidden{display:none}.md\:h-screen{height:100vh}.md\:w-20{width:5rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-col{flex-direction:column}.md\:gap-2{gap:.5rem}.md\:border-r{border-right-width:1px}.md\:p-6{padding:1.5rem}}@media (min-width:1024px){.lg\:block{display:block}.lg\:inline{display:inline}.lg\:flex{display:flex}.lg\:w-60{width:15rem}}@media (min-width:1100px){.min-\[1100px\]\:col-span-3{grid-column:span 3/span 3}.min-\[1100px\]\:col-span-4{grid-column:span 4/span 4}.min-\[1100px\]\:col-span-5{grid-column:span 5/span 5}.min-\[1100px\]\:col-span-7{grid-column:span 7/span 7}.min-\[1100px\]\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.min-\[1100px\]\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}:root{--bg:#09090F;--side:#100F19;--card:rgba(23,23,34,.78);--card2:#1D1B29;--text:#fff;--mute:#A1A1B5;--line:#29293A;color-scheme:dark}
+:root[data-theme=light]{--bg:#F6F5FA;--side:#fff;--card:rgba(255,255,255,.85);--card2:#fff;--text:#171722;--mute:#5d5d73;--line:#dddbe8;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body,#root{min-height:100%}
+body{margin:0;background:radial-gradient(900px 400px at 80% -5%,rgba(247,37,133,.13),transparent),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.side{background:var(--side)}.line,aside{border-color:var(--line)}.mute{color:var(--mute)}.pink{color:#F72585}.up{color:#00D6A0}.down{color:#FF365D}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);min-width:0;transition:border-color .2s,box-shadow .2s}.card:hover{border-color:#f7258566;box-shadow:0 0 24px #f7258519}.solid{background:var(--card2)}.hero{background:linear-gradient(135deg,#f7258530,#c026d312),var(--card2)}.border-pink{border-color:#F72585}
+.big{font-size:1.75rem;font-weight:800;margin-top:.6rem;overflow-wrap:anywhere}.logo{color:#FF4FA3;filter:drop-shadow(0 0 8px #F72585)}
+.btn,.nav,.chip{display:inline-flex;align-items:center;gap:.45rem;border-radius:10px;white-space:nowrap;transition:.2s}.btn{border:1px solid var(--line);padding:.5rem .75rem;background:var(--card2)}.btn:hover{border-color:#F72585;transform:translateY(-1px)}.btn:disabled{opacity:.4}.primary{background:#F72585;border-color:#F72585;color:#fff;box-shadow:0 0 18px #f7258555}.danger{color:#FF365D}
+.nav{padding:.65rem .75rem;color:var(--mute)}.nav:hover,.nav.on{color:var(--text);background:#f7258522}.chip{padding:.25rem .6rem;border:1px solid var(--line);font-size:.8rem}.chip.on{background:#F72585;color:#fff}
+.field{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem}:focus-visible,label.btn:focus-within{outline:2px solid #FF4FA3;outline-offset:2px}
+.row:hover{background:#f7258510}.day{min-height:72px;min-width:0;border-radius:10px;border:1px solid var(--line);background:#8888991a;padding:4px;font-size:.7rem;transition:.2s}.day:hover{transform:scale(1.04)}.day.g{background:#00d6a024;border-color:#00D6A0}.day.r{background:#ff365d24;border-color:#FF365D}
+.spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:#F72585;border-radius:50%;animation:s .7s linear infinite}@keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kpi{border-top:2px solid var(--a);background:linear-gradient(160deg,color-mix(in srgb,var(--a) 14%,transparent),transparent 60%),var(--card)}.btn,.nav,.field{min-height:40px}.chip{min-height:28px}
+.card{background:linear-gradient(150deg,rgba(192,38,211,.07),transparent 50%),var(--card)}.kpi{border:1px solid color-mix(in srgb,var(--a) 55%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--a) 16%,transparent)}
+.tile{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;color:var(--a);background:color-mix(in srgb,var(--a) 20%,transparent)}.search{border-radius:999px}
+aside{box-shadow:4px 0 24px #f7258522}.nav.on{background:linear-gradient(90deg,#f7258566,#c026d333);box-shadow:inset 0 0 0 1px #f72585,0 0 14px #f7258555}.art{width:100%;margin-top:12px;filter:drop-shadow(0 0 6px #f72585)}@media(max-height:680px){.art{display:none}}
+.coin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#F72585,#C026D3);color:#fff;font-size:.7rem}
+.dot{width:28px;height:28px;margin:auto;border-radius:50%}.dot.g{background:#00D6A0;color:#04261d}.dot.r{background:#FF365D;color:#fff}.dot.n{background:#8888992b}.dot.sel{box-shadow:0 0 0 2px #FF4FA3}
+.badge.Profit{background:#00D6A0;color:#04261d}.badge.Loss{background:#FF365D;color:#fff}.count{background:#F72585;color:#fff;border-radius:99px;padding:0 6px;font-size:.7rem}
+</style></head><body><div id="root"></div><script>const { useState, useEffect, useMemo } = React;
+const { ResponsiveContainer, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, LabelList, XAxis, YAxis, CartesianGrid, Tooltip } = Recharts;
+const KEY = "tradelog-pro-v1";
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const result = (t) => t.pnl > 0 ? "Profit" : t.pnl < 0 ? "Loss" : "Breakeven";
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const valid = (t) => !!t && typeof t.id === "string" && typeof t.date === "string" && date(t.date) === t.date && typeof t.symbol === "string" && ["Long", "Short"].includes(t.side) && [t.entry, t.exit, t.pnl].every(Number.isFinite) && (t.rr === null || Number.isFinite(t.rr)) && typeof t.notes === "string" && typeof t.shot === "string";
+function load() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(KEY);
+    const d = JSON.parse(raw || "{}"), all = Array.isArray(d.trades) ? d.trades : [], trades = all.filter(valid);
+    if (trades.length < all.length || d.trades && !Array.isArray(d.trades)) throw d;
+    return { trades, cfg: d.cfg, warn: "" };
+  } catch (d) {
+    try {
+      if (raw) localStorage.setItem(KEY + "-recovery-" + Date.now(), raw);
+    } catch {
+      return { trades: [], cfg: {}, warn: "Saved data is damaged and could not be copied. Changes will not be saved.", lock: true };
+    }
+    return { trades: Array.isArray(d?.trades) ? d.trades.filter(valid) : [], cfg: d?.cfg, warn: "Some saved data was unreadable. A recovery copy was kept in this browser." };
+  }
+}
+const num = (v) => {
+  const s = String(v ?? "").replace(/[,$₹€£\s]/g, "").replace(/^\((.*)\)$/, "-$1");
+  return s === "" ? NaN : Number(s);
+};
+function date(v, mdy = false) {
+  let m = String(v).trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/), y, mo, d;
+  if (m) [, y, mo, d] = m;
+  else {
+    m = String(v).trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+    if (!m) return null;
+    [, d, mo, y] = m;
+    if (mdy) [d, mo] = [mo, d];
+  }
+  const x = new Date(+y, +mo - 1, +d);
+  return x.getMonth() === +mo - 1 ? iso(x) : null;
+}
+function parseRow(r, mdy = false) {
+  const o = {};
+  for (const k in r) o[k.toLowerCase().replace(/[^a-z]/g, "")] = r[k];
+  const g = (...k) => {
+    for (const x of k) if (o[x] !== void 0 && o[x] !== "") return o[x];
+    return "";
+  };
+  const when = String(g("date", "tradedate", "closedate", "closetime", "exittime", "datetime", "time")), d = date(when, mdy), symbol = String(g("symbol", "tradingsymbol", "ticker", "instrument", "scrip", "market", "pair", "contract")).trim().toUpperCase();
+  const s = String(g("direction", "tradedirection", "side", "type", "tradetype", "buysell", "position")).trim().toLowerCase(), side = /^(short|sell|s)$/.test(s) ? "Short" : /^(long|buy|l|b)$/.test(s) ? "Long" : null;
+  const entry = num(g("entry", "entryprice", "openprice", "avgentryprice")), exit = num(g("exit", "exitprice", "closeprice", "avgexitprice")), dir = side === "Short" ? -1 : 1;
+  let pnl = num(g("pnl", "netpnl", "pl", "netpl", "profitloss", "realizedpnl", "realisedpnl", "closedpnl", "profit"));
+  if (isNaN(pnl)) pnl = Math.round((exit - entry) * dir * num(g("quantity", "qty", "size", "volume", "lots")) * 100) / 100;
+  const bad = [!d && "date", !symbol && "symbol", !side && "direction", !isFinite(entry) && "entry price", !isFinite(exit) && "exit price", !isFinite(pnl) && "P&L or quantity"].filter(Boolean);
+  if (bad.length || !d || !side) return "Missing or invalid " + bad.join(", ");
+  const raw = String(g("riskreward", "rr", "risktoreward", "rmultiple"));
+  let rr = num(raw.includes(":") ? raw.split(":")[1] : raw);
+  if (isNaN(rr)) {
+    const stop = num(g("stoploss", "stop"));
+    rr = isFinite(stop) && stop !== entry ? (exit - entry) * dir / Math.abs(entry - stop) : NaN;
+  }
+  return { id: uid(), date: d, symbol, side, entry, exit, pnl, rr: isFinite(rr) ? Math.round(rr * 100) / 100 : null, notes: String(g("notes", "note")), shot: String(g("screenshot", "image")), time: (when.match(/\d{1,2}:\d{2}(:\d{2})?/)?.[0] || "").padStart(5, "0").replace(/^00000$/, "") };
+}
+function stats(t) {
+  const s = [...t].sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  const w = s.filter((x) => x.pnl > 0), l = s.filter((x) => x.pnl < 0), gp = sum(w.map((x) => x.pnl)), gl = -sum(l.map((x) => x.pnl)), r = s.filter((x) => x.rr !== null);
+  let streak = 0, kind = "";
+  for (let i = s.length - 1; i >= 0; i--) {
+    const k = result(s[i]);
+    if (!kind) kind = k;
+    if (k !== kind) break;
+    streak++;
+  }
+  return { n: s.length, net: gp - gl, gp, gl, wins: w.length, losses: l.length, rate: s.length ? w.length / s.length * 100 : 0, pf: gl ? (gp / gl).toFixed(2) : gp ? "\u221E" : "\u2014", rr: r.length ? sum(r.map((x) => x.rr)) / r.length : null, avg: s.length ? (gp - gl) / s.length : 0, best: s.length ? Math.max(...s.map((x) => x.pnl)) : null, worst: s.length ? Math.min(...s.map((x) => x.pnl)) : null, streak: !streak || kind === "Breakeven" ? "None" : `${streak} ${kind === "Profit" ? "winning" : "losing"}` };
+}
+const group = (t, len) => {
+  const m = {};
+  t.forEach((x) => {
+    const k = x.date.slice(0, len);
+    m[k] = m[k] || { key: k, pnl: 0, n: 0 };
+    m[k].pnl += x.pnl;
+    m[k].n++;
+  });
+  return Object.values(m).sort((a, b) => a.key.localeCompare(b.key));
+};
+const demo = () => Array.from({ length: 60 }, (_, i) => {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() - Math.floor(i * 1.6));
+  const win = i * 7 % 11 > 4, side = i % 3 ? "Long" : "Short", entry = 100 + i * 13 % 90, move = (win ? 1 : -1) * (1 + i * 5 % 7);
+  return { id: "d" + i, date: iso(d), symbol: ["NIFTY", "BANKNIFTY", "BTCUSD", "EURUSD", "AAPL"][i % 5], side, entry, exit: entry + (side === "Long" ? move : -move), pnl: move * 50, rr: win ? 1 + i % 4 * 0.5 : -1, notes: "Sample trade", shot: "" };
+});
+function Icon({ n, s = 18 }) {
+  const node = lucide.icons[n] || [];
+  const kids = Array.isArray(node[0]) ? node : node[2] || [];
+  return /* @__PURE__ */ React.createElement("svg", { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, kids.map(([T, a], i) => /* @__PURE__ */ React.createElement(T, { key: i, ...a })));
+}
+let dl = null;
+window.claude?.use?.("downloads").then((d) => dl = d);
+async function save(filename, data) {
+  if (dl) return dl.save({ filename, data });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(data);
+  a.download = filename;
+  a.click();
+}
+const Card = ({ title, extra, children, className = "", style }) => /* @__PURE__ */ React.createElement("section", { style, className: "card p-5 " + className }, title && /* @__PURE__ */ React.createElement("div", { className: "flex justify-between gap-2 mb-4 flex-wrap" }, /* @__PURE__ */ React.createElement("h2", { className: "font-semibold" }, title), extra), children);
+const Btn = ({ i, children, kind = "", ...p }) => /* @__PURE__ */ React.createElement("button", { className: "btn " + kind, ...p }, i && /* @__PURE__ */ React.createElement(Icon, { n: i, s: 16 }), children);
+const Modal = ({ title, close, children }) => /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-30 bg-black/70 grid place-items-center p-4", onClick: close }, /* @__PURE__ */ React.createElement("div", { role: "dialog", "aria-label": title, className: "card solid p-5 w-full max-w-lg max-h-[85vh] overflow-auto", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "flex justify-between mb-4" }, /* @__PURE__ */ React.createElement("h2", { className: "font-semibold" }, title), /* @__PURE__ */ React.createElement("button", { "aria-label": "Close", onClick: close }, /* @__PURE__ */ React.createElement(Icon, { n: "X" }))), children));
+const NAV = [["Dashboard", "LayoutDashboard"], ["Trade History", "History"], ["Trading Calendar", "CalendarDays"], ["Export & Backup", "DatabaseBackup"], ["Settings", "Settings"]];
+function App() {
+  const [init] = useState(load);
+  const [real, setReal] = useState(init.trades || []), [cfg, setCfg] = useState({ name: "Trader", cur: "$", theme: "dark", ...init.cfg });
+  const [sample, setSample] = useState(null), [page, setPage] = useState("Dashboard"), [range, setRange] = useState(0), [q, setQ] = useState(""), [toasts, setToasts] = useState([]), [bell, setBell] = useState(false), [span, setSpan] = useState(0), [log, setLog] = useState([]), [busy, setBusy] = useState(false), [modal, setModal] = useState(null);
+  const trades = sample || real, setTrades = sample ? setSample : setReal;
+  const toast = (msg, bad = false) => {
+    const id = uid();
+    setToasts((t) => [...t, { id, msg, bad }]);
+    setLog((l) => [msg, ...l].slice(0, 8));
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4e3);
+  };
+  useEffect(() => {
+    if (init.lock) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ trades: real, cfg }));
+    } catch {
+      toast("Storage is full. Export a backup and remove large screenshots.", true);
+    }
+    document.documentElement.dataset.theme = cfg.theme;
+  }, [real, cfg]);
+  useEffect(() => {
+    if (init.warn) toast(init.warn, true);
+  }, []);
+  const money = (v) => v === null ? "\u2014" : (v < 0 ? "\u2212" : "") + cfg.cur + Math.abs(v).toLocaleString(void 0, { maximumFractionDigits: 2 });
+  const tone = (v) => !v ? "mute" : v > 0 ? "up" : "down";
+  const ranged = useMemo(() => {
+    if (!range) return trades;
+    const d = /* @__PURE__ */ new Date();
+    d.setDate(d.getDate() - range + 1);
+    return trades.filter((t) => t.date >= iso(d) && t.date <= iso(/* @__PURE__ */ new Date()));
+  }, [trades, range]);
+  const s = stats(ranged);
+  const run = async (fn, ok) => {
+    setBusy(true);
+    await new Promise((r) => setTimeout(r, 250));
+    try {
+      await fn();
+      toast(ok);
+    } catch (e) {
+      toast(e?.message || "That did not finish. Try again.", true);
+    }
+    setBusy(false);
+  };
+  const importCSV = (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    setBusy(true);
+    Papa.parse(f, { header: true, skipEmptyLines: "greedy", complete: (r) => {
+      setBusy(false);
+      if (!r.data.length) return toast("That CSV has no trade rows.", true);
+      setModal({ csv: r.data, mdy: false });
+    }, error: () => {
+      setBusy(false);
+      toast("Could not read that CSV.", true);
+    } });
+  };
+  const review = (rows, mdy) => {
+    const k = (t) => [t.date, t.time || "", t.symbol, t.side, t.entry, t.exit, t.pnl].join("|"), seen = new Set(real.map(k));
+    return rows.map((r, i) => {
+      const t = parseRow(r, mdy);
+      if (typeof t === "string") return { line: i + 2, status: "Invalid", why: t };
+      const dup = seen.has(k(t));
+      seen.add(k(t));
+      return { line: i + 2, status: dup ? "Duplicate" : "Valid", t };
+    });
+  };
+  const Import = () => /* @__PURE__ */ React.createElement("label", { className: "btn primary cursor-pointer" }, /* @__PURE__ */ React.createElement(Icon, { n: "Upload", s: 16 }), "Import CSV", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".csv", className: "sr-only", onChange: importCSV }));
+  const template = () => run(() => save("tradelog-template.csv", new Blob(["date,symbol,direction,entry,exit,pnl,rr,notes,screenshot\n"])), "Template ready");
+  const Empty = () => /* @__PURE__ */ React.createElement(Card, { className: "text-center py-14" }, /* @__PURE__ */ React.createElement("p", { className: "text-lg font-semibold mb-1" }, "No trades in this view"), /* @__PURE__ */ React.createElement("p", { className: "mute mb-5" }, "Import a CSV, widen the date range, or explore with sample data."), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 justify-center flex-wrap" }, /* @__PURE__ */ React.createElement(Import, null), /* @__PURE__ */ React.createElement(Btn, { i: "FileDown", onClick: template }, "Download template"), !sample && /* @__PURE__ */ React.createElement(Btn, { i: "Play", onClick: () => setSample(demo()) }, "Open demo mode")));
+  const tip = { formatter: (v) => money(v), contentStyle: { background: "var(--card2)", border: "1px solid var(--line)", borderRadius: 10 }, itemStyle: { color: "var(--text)" }, labelStyle: { color: "var(--mute)" } };
+  const axes = (k) => [/* @__PURE__ */ React.createElement(CartesianGrid, { key: "g", stroke: "var(--line)", vertical: false }), /* @__PURE__ */ React.createElement(XAxis, { key: "x", dataKey: k, stroke: "var(--mute)", fontSize: 11, minTickGap: 25 }), /* @__PURE__ */ React.createElement(YAxis, { key: "y", stroke: "var(--mute)", fontSize: 11, width: 55 }), /* @__PURE__ */ React.createElement(Tooltip, { key: "t", ...tip })];
+  const Ranges = () => /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-1", role: "group", "aria-label": "Date range" }, [[1, "Today"], [7, "Last 7 Days"], [30, "Last 30 Days"], [90, "Last 90 Days"], [0, "All Time"]].map(([v, l]) => /* @__PURE__ */ React.createElement("button", { key: l, className: "chip " + (range === v ? "on" : ""), onClick: () => setRange(v) }, l)));
+  const Dashboard = () => {
+    if (!s.n) return /* @__PURE__ */ React.createElement(Empty, null);
+    let c = 0, c2 = 0;
+    const days = group(ranged, 10), all = days.map((d) => ({ date: d.key, equity: c += d.pnl })), since = (n) => {
+      const d = /* @__PURE__ */ new Date();
+      d.setDate(d.getDate() - n + 1);
+      return iso(d);
+    }, eq = span ? all.filter((p2) => p2.date >= since(span)) : all, mo = group(ranged, 7);
+    const spark = days.map((d) => ({ net: c2 += d.pnl, n: d.n }));
+    const p = range ? stats(trades.filter((t) => t.date >= since(range * 2) && t.date < since(range))) : null;
+    const delta = (a, b, kind = "pct") => {
+      if (!p) return /* @__PURE__ */ React.createElement("span", { className: "mute" }, "All time");
+      if (!p.n || a === null || b === null || !isFinite(a - b) || kind === "pct" && !b) return /* @__PURE__ */ React.createElement("span", { className: "mute" }, "No prior data");
+      const d = kind === "pct" ? (a - b) / Math.abs(b) * 100 : a - b;
+      return /* @__PURE__ */ React.createElement("span", { className: tone(d) }, d > 0 ? "\u2191 +" : d < 0 ? "\u2193 " : "", d.toFixed(kind === "count" ? 0 : kind === "num" ? 2 : 1), kind === "pct" || kind === "pts" ? "%" : "");
+    };
+    const tile = ([l, v, i, col, d, k]) => /* @__PURE__ */ React.createElement(Card, { key: l, className: "kpi flex gap-3 items-center !p-3", style: { "--a": col } }, /* @__PURE__ */ React.createElement("span", { className: "tile" }, /* @__PURE__ */ React.createElement(Icon, { n: i, s: 24 })), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React.createElement("div", { className: "text-xl font-extrabold truncate" }, v), /* @__PURE__ */ React.createElement("div", { className: "text-xs" }, l), /* @__PURE__ */ React.createElement("div", { className: "flex items-end gap-2 text-xs" }, d, k && spark.length > 1 && /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React.createElement(ResponsiveContainer, { height: 24 }, /* @__PURE__ */ React.createElement(AreaChart, { data: spark }, /* @__PURE__ */ React.createElement(Area, { dataKey: k, stroke: col, fill: col, fillOpacity: 0.15 })))))));
+    const pv = (k) => p ? p[k] : null, pf = (x) => parseFloat(x);
+    return /* @__PURE__ */ React.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ React.createElement("div", { className: "grid gap-3 grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-5" }, [
+      ["Total Net P&L", money(s.net), "DollarSign", "#F72585", delta(s.net, pv("net")), "net"],
+      ["Total Trades", s.n, "ChartColumn", "#4C8DFF", delta(s.n, pv("n")), "n"],
+      ["Win Rate", s.rate.toFixed(1) + "%", "Trophy", "#00D6A0", delta(s.rate, pv("rate"), "pts"), "net"],
+      ["Losing Trades", s.losses, "Flame", "#FF365D", delta(s.losses, pv("losses"), "count"), "n"],
+      ["Profit Factor", s.pf, "Star", "#C026D3", delta(pf(s.pf), pf(pv("pf")), "num"), "net"],
+      ["Average R:R", s.rr === null ? "\u2014" : s.rr.toFixed(2), "Scale", "#F72585", delta(s.rr, pv("rr"), "num")],
+      ["Avg. Profit/Trade", money(s.avg), "TrendingUp", "#C026D3", delta(s.avg, pv("avg"))],
+      ["Best Trade", money(s.best), "Award", "#F5A623", delta(s.best, pv("best"))],
+      ["Worst Trade", money(s.worst), "TrendingDown", "#FF365D", delta(s.worst, pv("worst"))],
+      ["Current Streak", s.streak, "Flame", "#00D6A0", /* @__PURE__ */ React.createElement("span", { className: "mute" }, "Latest trades")]
+    ].map(tile)), /* @__PURE__ */ React.createElement("div", { className: "grid gap-3 min-[1100px]:grid-cols-12" }, /* @__PURE__ */ React.createElement(Card, { className: "min-[1100px]:col-span-5", title: "Equity curve", extra: /* @__PURE__ */ React.createElement("div", { className: "flex gap-1" }, [[1, "1D"], [7, "1W"], [30, "1M"], [90, "3M"], [365, "1Y"], [0, "All"]].map(([v, l]) => /* @__PURE__ */ React.createElement("button", { key: l, className: "chip " + (span === v ? "on" : ""), onClick: () => setSpan(v) }, l))) }, !eq.length && /* @__PURE__ */ React.createElement("p", { className: "mute" }, "No trades in this time window."), /* @__PURE__ */ React.createElement(ResponsiveContainer, { height: 220 }, /* @__PURE__ */ React.createElement(AreaChart, { data: eq }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("linearGradient", { id: "g", x1: "0", y1: "0", x2: "0", y2: "1" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#F72585", stopOpacity: 0.55 }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#C026D3", stopOpacity: 0 }))), axes("date"), /* @__PURE__ */ React.createElement(Area, { type: "monotone", dataKey: "equity", name: "Cumulative P&L", stroke: "#F72585", strokeWidth: 2.5, fill: "url(#g)", dot: eq.length < 3 })))), /* @__PURE__ */ React.createElement(Card, { title: "Monthly performance", className: "min-[1100px]:col-span-4", extra: /* @__PURE__ */ React.createElement("span", { className: "chip " + tone(s.net) }, money(s.net)) }, /* @__PURE__ */ React.createElement(ResponsiveContainer, { height: 220 }, /* @__PURE__ */ React.createElement(BarChart, { data: mo }, axes("key"), /* @__PURE__ */ React.createElement(Bar, { dataKey: "pnl", name: "P&L", radius: [5, 5, 0, 0], maxBarSize: 48 }, /* @__PURE__ */ React.createElement(LabelList, { dataKey: "pnl", position: "top", fill: "var(--mute)", fontSize: 11, formatter: money }), mo.map((m) => /* @__PURE__ */ React.createElement(Cell, { key: m.key, fill: m.pnl < 0 ? "#FF365D" : "#00D6A0" }))))), /* @__PURE__ */ React.createElement("div", { className: "flex gap-4 overflow-x-auto text-sm mt-3" }, mo.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: m.key, className: "whitespace-nowrap" }, /* @__PURE__ */ React.createElement("div", { className: "mute" }, m.key), /* @__PURE__ */ React.createElement("b", { className: tone(m.pnl) }, money(m.pnl)), i > 0 && /* @__PURE__ */ React.createElement("div", { className: "mute text-xs" }, money(m.pnl - mo[i - 1].pnl), " vs prior"))))), /* @__PURE__ */ React.createElement(Card, { title: "Profit vs loss", className: "min-[1100px]:col-span-3" }, /* @__PURE__ */ React.createElement("div", { className: "relative" }, /* @__PURE__ */ React.createElement(ResponsiveContainer, { height: 190 }, /* @__PURE__ */ React.createElement(PieChart, null, /* @__PURE__ */ React.createElement(Pie, { data: [{ name: "Total profit", value: s.gp }, { name: "Total loss", value: s.gl }], dataKey: "value", innerRadius: 62, outerRadius: 84, stroke: "none" }, /* @__PURE__ */ React.createElement(Cell, { fill: "#00D6A0" }), /* @__PURE__ */ React.createElement(Cell, { fill: "#FF365D" })), /* @__PURE__ */ React.createElement(Tooltip, { ...tip }))), /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 grid place-content-center text-center pointer-events-none" }, /* @__PURE__ */ React.createElement("b", { className: "text-2xl" }, s.rate.toFixed(1), "%"), /* @__PURE__ */ React.createElement("span", { className: "text-xs" }, "Win Rate"))), /* @__PURE__ */ React.createElement("div", { className: "flex justify-around text-sm mt-2" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("span", { className: "up" }, "\u25CF "), "Profit", /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("b", null, money(s.gp))), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("span", { className: "down" }, "\u25CF "), "Loss", /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("b", null, money(s.gl)))))), /* @__PURE__ */ React.createElement("div", { className: "grid gap-3 min-[1100px]:grid-cols-12" }, /* @__PURE__ */ React.createElement("div", { className: "min-[1100px]:col-span-5 min-w-0" }, /* @__PURE__ */ React.createElement(Calendar, { mini: true, trades, money, tone, setModal })), /* @__PURE__ */ React.createElement(Card, { title: "Recent trades", className: "min-[1100px]:col-span-7 !p-4", extra: /* @__PURE__ */ React.createElement(Btn, { onClick: () => setPage("Trade History") }, "View all") }, /* @__PURE__ */ React.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ React.createElement("table", { className: "w-full text-xs whitespace-nowrap" }, /* @__PURE__ */ React.createElement("thead", { className: "mute text-left" }, /* @__PURE__ */ React.createElement("tr", null, ["Date", "Symbol", "Direction", "Entry", "Exit", "P&L", "R:R", "Result", ""].map((h) => /* @__PURE__ */ React.createElement("th", { key: h, className: "py-2 pr-2" }, h)))), /* @__PURE__ */ React.createElement("tbody", null, [...ranged].sort((a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || ""))).slice(0, 6).map((t) => /* @__PURE__ */ React.createElement("tr", { key: t.id, className: "row border-t line" }, [t.date, /* @__PURE__ */ React.createElement("span", { className: "flex items-center gap-2 font-bold" }, /* @__PURE__ */ React.createElement("span", { className: "coin" }, t.symbol[0]), t.symbol), /* @__PURE__ */ React.createElement("span", { className: t.side === "Long" ? "up" : "down" }, t.side), t.entry.toLocaleString(), t.exit.toLocaleString(), /* @__PURE__ */ React.createElement("b", { className: tone(t.pnl) }, money(t.pnl)), t.rr ?? "\u2014", /* @__PURE__ */ React.createElement("span", { className: "chip badge " + result(t) }, t.pnl > 0 ? "Win" : t.pnl < 0 ? "Loss" : "Even"), /* @__PURE__ */ React.createElement("button", { "aria-label": "View " + t.symbol + " trade", className: "p-2", onClick: () => setModal({ view: t }) }, /* @__PURE__ */ React.createElement(Icon, { n: "Ellipsis", s: 16 }))].map((v, i) => /* @__PURE__ */ React.createElement("td", { key: i, className: "py-1 pr-2" }, v))))))))));
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "md:flex min-h-full" }, /* @__PURE__ */ React.createElement("aside", { className: "md:w-20 lg:w-60 md:h-screen md:sticky md:top-0 shrink-0 p-3 border-b md:border-r line side flex flex-col" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 text-lg font-bold mb-3 md:mb-8" }, /* @__PURE__ */ React.createElement("span", { className: "logo" }, /* @__PURE__ */ React.createElement(Icon, { n: "CandlestickChart" })), /* @__PURE__ */ React.createElement("span", { className: "md:hidden lg:inline" }, "TRADELOG ", /* @__PURE__ */ React.createElement("span", { className: "pink" }, "PRO"))), /* @__PURE__ */ React.createElement("nav", { className: "flex md:flex-col gap-1 overflow-x-auto" }, NAV.map(([n, i]) => /* @__PURE__ */ React.createElement("button", { key: n, className: "nav " + (page === n ? "on" : ""), "aria-label": n, title: n, onClick: () => setPage(n) }, /* @__PURE__ */ React.createElement(Icon, { n: i }), /* @__PURE__ */ React.createElement("span", { className: "md:hidden lg:inline" }, n)))), /* @__PURE__ */ React.createElement("div", { className: "card hero p-4 mt-auto hidden lg:flex gap-3 items-center" }, /* @__PURE__ */ React.createElement("span", { className: "pink" }, /* @__PURE__ */ React.createElement(Icon, { n: "Crown", s: 28 })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "font-semibold" }, "Trade Smart. Trade Better."))), /* @__PURE__ */ React.createElement("svg", { className: "art hidden lg:block", viewBox: "0 0 200 130", "aria-hidden": "true" }, [95, 82, 90, 66, 74, 52, 60, 36, 44, 18].map((y, i) => /* @__PURE__ */ React.createElement("g", { key: i, stroke: i % 3 === 1 ? "#4C8DFF" : "#F72585", fill: i % 3 === 1 ? "#4C8DFF" : "#F72585" }, /* @__PURE__ */ React.createElement("path", { d: `M${12 + i * 19} ${y - 12}v48` }), /* @__PURE__ */ React.createElement("rect", { x: 7 + i * 19, y, width: "10", height: "24", rx: "2" }))), /* @__PURE__ */ React.createElement("path", { d: "M0 128L60 100L100 108L200 40", fill: "none", stroke: "#FF4FA3", strokeWidth: "3" }))), /* @__PURE__ */ React.createElement("main", { className: "flex-1 min-w-0 p-3 md:p-6 space-y-4" }, /* @__PURE__ */ React.createElement("header", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ React.createElement("input", { className: "field search flex-1 min-w-[10rem] max-w-xl mr-auto", "aria-label": "Search trades", placeholder: "Search symbol or notes", value: q, onChange: (e) => {
+    setQ(e.target.value);
+    setPage("Trade History");
+  } }), /* @__PURE__ */ React.createElement("div", { className: "relative" }, /* @__PURE__ */ React.createElement(Btn, { "aria-label": "Notifications", i: "Bell", onClick: () => setBell(!bell) }, log.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "count" }, log.length)), bell && /* @__PURE__ */ React.createElement("div", { className: "card solid absolute right-0 top-12 w-64 p-3 z-20 text-sm space-y-2" }, log.length ? log.map((l, i) => /* @__PURE__ */ React.createElement("p", { key: i }, l)) : /* @__PURE__ */ React.createElement("p", { className: "mute" }, "No notifications yet"), log.length > 0 && /* @__PURE__ */ React.createElement(Btn, { onClick: () => {
+    setLog([]);
+    setBell(false);
+  } }, "Clear all"))), /* @__PURE__ */ React.createElement(Btn, { "aria-label": "Toggle dark or light mode", i: cfg.theme === "dark" ? "Sun" : "Moon", onClick: () => setCfg({ ...cfg, theme: cfg.theme === "dark" ? "light" : "dark" }) }), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setPage("Settings") }, /* @__PURE__ */ React.createElement("span", { className: "coin" }, (cfg.name || "T")[0]), cfg.name), /* @__PURE__ */ React.createElement(Import, null)), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-between gap-2 items-center" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React.createElement("span", { className: "logo" }, /* @__PURE__ */ React.createElement(Icon, { n: "ChartNoAxesColumn", s: 34 })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", { className: "text-2xl font-extrabold" }, page), page === "Dashboard" && /* @__PURE__ */ React.createElement("p", { className: "mute text-xs" }, "Your trading performance at a glance"))), page !== "Trading Calendar" && page !== "Settings" && /* @__PURE__ */ React.createElement(Ranges, null)), sample && /* @__PURE__ */ React.createElement("div", { className: "card p-3 flex justify-between items-center gap-2 border-pink" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", { className: "pink" }, "Demo mode."), " These trades are sample data and are not saved."), /* @__PURE__ */ React.createElement(Btn, { onClick: () => setSample(null) }, "Exit demo")), page === "Dashboard" && Dashboard(), page === "Trade History" && /* @__PURE__ */ React.createElement(History, { trades: ranged, q, money, tone, setModal, Empty }), page === "Trading Calendar" && /* @__PURE__ */ React.createElement(Calendar, { trades, money, tone, setModal }), page === "Export & Backup" && /* @__PURE__ */ React.createElement(Exports, { all: trades, shown: ranged, run, money, restore: (d) => setModal({ restore: d }), toast }), page === "Settings" && /* @__PURE__ */ React.createElement(Card, { className: "max-w-md space-y-3" }, /* @__PURE__ */ React.createElement("label", { className: "block" }, "Profile name", /* @__PURE__ */ React.createElement("input", { className: "field w-full", value: cfg.name, onChange: (e) => setCfg({ ...cfg, name: e.target.value }) })), /* @__PURE__ */ React.createElement("label", { className: "block" }, "Currency symbol", /* @__PURE__ */ React.createElement("select", { className: "field w-full", value: cfg.cur, onChange: (e) => setCfg({ ...cfg, cur: e.target.value }) }, [["$", "USD"], ["\u20B9", "INR"], ["\u20AC", "EUR"], ["\xA3", "GBP"]].map(([c, l]) => /* @__PURE__ */ React.createElement("option", { key: c, value: c }, l, " (", c, ")")))), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(Btn, { i: "FileDown", onClick: template }, "Download CSV template"), /* @__PURE__ */ React.createElement(Btn, { i: "Play", onClick: () => {
+    setSample(demo());
+    setPage("Dashboard");
+  } }, "Open demo mode"), /* @__PURE__ */ React.createElement(Btn, { kind: "danger", i: "Trash2", disabled: !trades.length, onClick: () => setModal({ del: "all" }) }, "Delete all trades")))), modal?.day && /* @__PURE__ */ React.createElement(Modal, { title: `${modal.day}: ${money(sum(trades.filter((t) => t.date === modal.day).map((t) => t.pnl)))}`, close: () => setModal(null) }, (() => {
+    const d = stats(trades.filter((t) => t.date === modal.day));
+    return /* @__PURE__ */ React.createElement("p", { className: "mute mb-2" }, d.n, " trades, ", d.wins, " winning, ", d.losses, " losing");
+  })(), trades.filter((t) => t.date === modal.day).map((t) => /* @__PURE__ */ React.createElement("button", { key: t.id, className: "nav w-full justify-between", onClick: () => setModal({ view: t }) }, /* @__PURE__ */ React.createElement("span", null, t.symbol, " ", t.side), /* @__PURE__ */ React.createElement("b", { className: tone(t.pnl) }, money(t.pnl)))), !trades.some((t) => t.date === modal.day) && /* @__PURE__ */ React.createElement("p", { className: "mute" }, "No trades on this day.")), modal?.view && /* @__PURE__ */ React.createElement(Modal, { title: modal.view.symbol + " trade", close: () => setModal(null) }, [["Date", modal.view.date], ["Direction", modal.view.side], ["Entry", modal.view.entry], ["Exit", modal.view.exit], ["P&L", money(modal.view.pnl)], ["Risk to reward", modal.view.rr ?? "\u2014"], ["Result", result(modal.view)], ["Notes", modal.view.notes || "\u2014"]].map(([l, v]) => /* @__PURE__ */ React.createElement("p", { key: l, className: "flex justify-between gap-4 py-1" }, /* @__PURE__ */ React.createElement("span", { className: "mute" }, l), /* @__PURE__ */ React.createElement("span", null, v))), modal.view.shot.startsWith("data:image/") ? /* @__PURE__ */ React.createElement("img", { alt: "Trade screenshot", className: "max-w-full rounded-lg mt-3", src: modal.view.shot }) : modal.view.shot.startsWith("https://") ? /* @__PURE__ */ React.createElement("a", { className: "pink underline", target: "_blank", rel: "noreferrer", href: modal.view.shot }, "Open screenshot") : /* @__PURE__ */ React.createElement("p", { className: "mute mt-3" }, "No screenshot attached. Add one from Edit.")), modal?.edit && /* @__PURE__ */ React.createElement(Edit, { t: modal.edit, close: () => setModal(null), toast, done: (n) => {
+    setTrades(trades.map((t) => t.id === n.id ? n : t));
+    setModal(null);
+    toast("Trade saved");
+  } }), modal?.csv && (() => {
+    const items = review(modal.csv, modal.mdy), add = items.filter((x) => x.status === "Valid").map((x) => x.t), n = (k) => items.filter((x) => x.status === k).length;
+    return /* @__PURE__ */ React.createElement(Modal, { title: "Review import", close: () => setModal(null) }, /* @__PURE__ */ React.createElement("p", { className: "mb-2" }, /* @__PURE__ */ React.createElement("b", { className: "up" }, add.length, " valid"), ", ", n("Duplicate"), " duplicate, ", /* @__PURE__ */ React.createElement("span", { className: "down" }, n("Invalid"), " invalid")), /* @__PURE__ */ React.createElement("label", { className: "block text-sm mute mb-2" }, "Order of dates like 03/04/2026", /* @__PURE__ */ React.createElement("select", { className: "field w-full", value: modal.mdy ? "m" : "d", onChange: (e) => setModal({ ...modal, mdy: e.target.value === "m" }) }, /* @__PURE__ */ React.createElement("option", { value: "d" }, "Day/month (3 April)"), /* @__PURE__ */ React.createElement("option", { value: "m" }, "Month/day (4 March)"))), /* @__PURE__ */ React.createElement("div", { className: "max-h-56 overflow-auto text-xs border line rounded-lg" }, items.slice(0, 200).map((x) => /* @__PURE__ */ React.createElement("p", { key: x.line, className: "p-2 border-b line" }, "Row ", x.line, ": ", /* @__PURE__ */ React.createElement("b", { className: x.status === "Valid" ? "up" : x.status === "Invalid" ? "down" : "mute" }, x.status), " ", x.t ? `${x.t.date} ${x.t.symbol} ${x.t.side} ${x.t.entry} \u2192 ${x.t.exit}, ${money(x.t.pnl)}` : x.why))), items.length > 200 && /* @__PURE__ */ React.createElement("p", { className: "mute text-xs" }, "Showing the first 200 rows. The counts cover all rows."), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 justify-end mt-3" }, /* @__PURE__ */ React.createElement(Btn, { onClick: () => setModal(null) }, "Cancel"), /* @__PURE__ */ React.createElement(Btn, { kind: "primary", disabled: !add.length, onClick: () => {
+      setReal([...real, ...add]);
+      setSample(null);
+      setModal(null);
+      toast(`Imported ${add.length}. Skipped ${n("Duplicate")} duplicate and ${n("Invalid")} invalid.`);
+    } }, "Import ", add.length, " trades")));
+  })(), (modal?.del || modal?.restore) && /* @__PURE__ */ React.createElement(Modal, { title: modal.del ? "Confirm delete" : "Confirm restore", close: () => setModal(null) }, /* @__PURE__ */ React.createElement("p", { className: "mb-4" }, modal.del === "all" ? `Delete all ${trades.length} trades? This cannot be undone.` : modal.del ? `Delete the ${modal.del.symbol} trade from ${modal.del.date}?` : `Replace your saved trades with ${modal.restore.trades.length} trades from the backup?`), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 justify-end" }, /* @__PURE__ */ React.createElement(Btn, { onClick: () => setModal(null) }, "Cancel"), /* @__PURE__ */ React.createElement(Btn, { kind: "primary", onClick: () => {
+    if (modal.del) {
+      setTrades(modal.del === "all" ? [] : trades.filter((t) => t.id !== modal.del.id));
+      toast("Deleted");
+    } else {
+      setReal(modal.restore.trades);
+      setCfg({ ...cfg, ...modal.restore.cfg });
+      setSample(null);
+      toast("Backup restored");
+    }
+    setModal(null);
+  } }, modal.del ? "Delete" : "Restore"))), busy && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-40 grid place-items-center bg-black/40", "aria-label": "Loading" }, /* @__PURE__ */ React.createElement("div", { className: "spin" })), /* @__PURE__ */ React.createElement("div", { className: "fixed right-3 bottom-3 z-50 space-y-2", "aria-live": "polite" }, toasts.map((t) => /* @__PURE__ */ React.createElement("div", { key: t.id, className: "card solid p-3 flex gap-2 max-w-xs" }, /* @__PURE__ */ React.createElement("span", { className: t.bad ? "down" : "up" }, /* @__PURE__ */ React.createElement(Icon, { n: t.bad ? "CircleAlert" : "CircleCheck" })), t.msg))));
+}
+function History({ trades, q, money, tone, setModal, Empty }) {
+  const [from, setFrom] = useState(""), [to, setTo] = useState(""), [sym, setSym] = useState(""), [res, setRes] = useState(""), [sort, setSort] = useState(["date", -1]);
+  const rows = trades.filter((t) => (!q || (t.symbol + " " + t.notes).toLowerCase().includes(q.toLowerCase())) && (!from || t.date >= from) && (!to || t.date <= to) && (!sym || t.symbol === sym) && (!res || result(t) === res)).sort((a, b) => (a[sort[0]] > b[sort[0]] ? 1 : a[sort[0]] < b[sort[0]] ? -1 : 0) * sort[1]);
+  const Sort = (k, l) => /* @__PURE__ */ React.createElement("button", { onClick: () => setSort([k, sort[0] === k ? -sort[1] : -1]) }, l, " ", sort[0] === k ? sort[1] < 0 ? "\u2193" : "\u2191" : "\u2195");
+  return /* @__PURE__ */ React.createElement(Card, null, /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2 mb-3" }, /* @__PURE__ */ React.createElement("input", { type: "date", "aria-label": "From date", className: "field", value: from, onChange: (e) => setFrom(e.target.value) }), /* @__PURE__ */ React.createElement("input", { type: "date", "aria-label": "To date", className: "field", value: to, onChange: (e) => setTo(e.target.value) }), /* @__PURE__ */ React.createElement("select", { "aria-label": "Symbol", className: "field", value: sym, onChange: (e) => setSym(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "All symbols"), [...new Set(trades.map((t) => t.symbol))].sort().map((x) => /* @__PURE__ */ React.createElement("option", { key: x }, x))), /* @__PURE__ */ React.createElement("select", { "aria-label": "Result", className: "field", value: res, onChange: (e) => setRes(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "All results"), /* @__PURE__ */ React.createElement("option", null, "Profit"), /* @__PURE__ */ React.createElement("option", null, "Loss"), /* @__PURE__ */ React.createElement("option", null, "Breakeven")), /* @__PURE__ */ React.createElement(Btn, { onClick: () => {
+    setFrom("");
+    setTo("");
+    setSym("");
+    setRes("");
+  } }, "Reset")), !rows.length ? /* @__PURE__ */ React.createElement(Empty, null) : /* @__PURE__ */ React.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ React.createElement("table", { className: "w-full text-sm whitespace-nowrap" }, /* @__PURE__ */ React.createElement("thead", { className: "mute text-left" }, /* @__PURE__ */ React.createElement("tr", null, [Sort("date", "Date"), "Symbol", "Direction", "Entry", "Exit", Sort("pnl", "P&L"), "R:R", "Result", "Actions"].map((h, i) => /* @__PURE__ */ React.createElement("th", { key: i, className: "p-2" }, h)))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((t) => /* @__PURE__ */ React.createElement("tr", { key: t.id, className: "row border-t line" }, [t.date, /* @__PURE__ */ React.createElement("b", null, t.symbol), t.side, t.entry, t.exit, /* @__PURE__ */ React.createElement("b", { className: tone(t.pnl) }, money(t.pnl)), t.rr ?? "\u2014", /* @__PURE__ */ React.createElement("span", { className: "chip " + tone(t.pnl) }, result(t)), /* @__PURE__ */ React.createElement(React.Fragment, null, [["view", "Eye"], ["edit", "Pencil"], ["del", "Trash2"]].map(([a, i]) => /* @__PURE__ */ React.createElement("button", { key: a, "aria-label": (a === "del" ? "delete" : a) + " trade", className: "p-1.5 hover:text-pink-500", onClick: () => setModal({ [a]: t }) }, /* @__PURE__ */ React.createElement(Icon, { n: i, s: 16 }))))].map((c, i) => /* @__PURE__ */ React.createElement("td", { key: i, className: "p-2" }, c))))))));
+}
+function Calendar({ trades, money, tone, setModal, mini }) {
+  const latest = trades.reduce((a, t) => t.date > a ? t.date : a, "") || iso(/* @__PURE__ */ new Date());
+  const [m, setM] = useState(() => mini ? new Date(+latest.slice(0, 4), +latest.slice(5, 7) - 1, 1) : new Date((/* @__PURE__ */ new Date()).getFullYear(), (/* @__PURE__ */ new Date()).getMonth(), 1)), [sel, setSel] = useState(latest);
+  const days = group(trades, 10), map = Object.fromEntries(days.map((d) => [d.key, d])), count = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), move = (n) => setM(new Date(m.getFullYear(), m.getMonth() + n, 1));
+  const nav = /* @__PURE__ */ React.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React.createElement(Btn, { "aria-label": "Previous month", i: "ChevronLeft", onClick: () => move(-1) }), /* @__PURE__ */ React.createElement(Btn, { "aria-label": "Next month", i: "ChevronRight", onClick: () => move(1) }));
+  if (mini) return /* @__PURE__ */ React.createElement(Card, { title: "Trading calendar", className: "!p-4 h-full", extra: /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 text-sm" }, m.toLocaleString(void 0, { month: "short", year: "numeric" }), nav) }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-3 flex-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-7 gap-1 text-center text-xs flex-1 min-w-[220px]" }, ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => /* @__PURE__ */ React.createElement("span", { key: d, className: "mute" }, d)), Array.from({ length: m.getDay() }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: "b" + i })), Array.from({ length: count }, (_, i) => {
+    const k = iso(new Date(m.getFullYear(), m.getMonth(), i + 1)), d = map[k];
+    return /* @__PURE__ */ React.createElement("button", { key: k, "aria-label": k, onClick: () => setSel(k), className: "dot " + (d ? d.pnl > 0 ? "g" : d.pnl < 0 ? "r" : "n" : "n") + (sel === k ? " sel" : "") }, i + 1);
+  })), /* @__PURE__ */ React.createElement("div", { className: "text-xs space-y-1" }, /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("span", { className: "up" }, "\u25CF "), "Profit"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("span", { className: "down" }, "\u25CF "), "Loss"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("span", { className: "mute" }, "\u25CF "), "No trade"), /* @__PURE__ */ React.createElement("hr", { className: "line" }), /* @__PURE__ */ React.createElement("p", { className: "font-bold" }, sel), /* @__PURE__ */ React.createElement("p", null, "P&L ", /* @__PURE__ */ React.createElement("b", { className: tone(map[sel]?.pnl || 0) }, money(map[sel]?.pnl || 0))), /* @__PURE__ */ React.createElement("p", null, "Trades: ", map[sel]?.n || 0), /* @__PURE__ */ React.createElement("button", { className: "chip", onClick: () => setModal({ day: sel }) }, "View details"))));
+  return /* @__PURE__ */ React.createElement(Card, { title: m.toLocaleString(void 0, { month: "long", year: "numeric" }), extra: nav }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-7 gap-1 md:gap-2 text-center" }, ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => /* @__PURE__ */ React.createElement("div", { key: d, className: "mute text-xs" }, d)), Array.from({ length: m.getDay() }, (_, i) => /* @__PURE__ */ React.createElement("div", { key: "b" + i })), Array.from({ length: count }, (_, i) => {
+    const k = iso(new Date(m.getFullYear(), m.getMonth(), i + 1)), d = map[k];
+    return /* @__PURE__ */ React.createElement("button", { key: k, onClick: () => setModal({ day: k }), className: "day " + (!d ? "" : d.pnl > 0 ? "g" : d.pnl < 0 ? "r" : "") }, /* @__PURE__ */ React.createElement("span", null, i + 1), d && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("b", { className: "block truncate " + tone(d.pnl) }, money(d.pnl)), /* @__PURE__ */ React.createElement("span", { className: "mute" }, d.n, "\xD7")));
+  })));
+}
+function Exports({ all, shown, run, money, restore, toast }) {
+  const [month, setMonth] = useState(iso(/* @__PURE__ */ new Date()).slice(0, 7));
+  const rows = () => {
+    if (!shown.length) throw Error("No trades to export in this date range.");
+    return shown.map((t) => ({ date: t.time ? t.date + " " + t.time : t.date, symbol: t.symbol, direction: t.side, entry: t.entry, exit: t.exit, pnl: t.pnl, rr: t.rr, result: result(t), notes: t.notes, screenshot: t.shot }));
+  };
+  const pairs = (t) => {
+    const s = stats(t), m = (v) => money(v).replace("\u20B9", "INR ").replace("\u20AC", "EUR ").replace("\u2212", "-");
+    return [["Total trades", s.n], ["Net P&L", m(s.net)], ["Win rate", s.rate.toFixed(1) + "%"], ["Losing trades", s.losses], ["Profit factor", s.pf === "\u221E" ? "No losses" : s.pf === "\u2014" ? "-" : s.pf], ["Total profit", m(s.gp)], ["Total loss", m(s.gl)], ["Average R:R", s.rr?.toFixed(2) ?? "-"], ["Average per trade", m(s.avg)], ["Best trade", m(s.best).replace("\u2014", "-")], ["Worst trade", m(s.worst).replace("\u2014", "-")], ["Current streak", s.streak]];
+  };
+  const pdf = () => {
+    const t = all.filter((x) => x.date.startsWith(month));
+    if (!t.length) throw Error("No trades in that month.");
+    const d = new jspdf.jsPDF();
+    let y = 18;
+    const line = (x) => {
+      if (y > 285) {
+        d.addPage();
+        y = 18;
+      }
+      d.text(x, 14, y);
+      y += 7;
+    };
+    d.setFontSize(16);
+    line("TRADELOG PRO report " + month);
+    d.setFontSize(10);
+    pairs(t).forEach(([k, v]) => line(`${k}: ${v}`));
+    y += 5;
+    [...t].sort((a, b) => a.date.localeCompare(b.date)).forEach((x) => line(`${x.date}   ${x.symbol}   ${x.side}   ${x.entry} to ${x.exit}   P&L ${x.pnl}`));
+    return save(`tradelog-${month}.pdf`, d.output("blob"));
+  };
+  const excel = () => {
+    const w = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(w, XLSX.utils.json_to_sheet(rows().map(({ screenshot, ...r }) => r)), "Trades");
+    return save("tradelog-trades.xlsx", new Blob([XLSX.write(w, { type: "array", bookType: "xlsx" })]));
+  };
+  const onFile = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!Array.isArray(d.trades) || !d.trades.every(valid)) throw 0;
+      restore(d);
+    } catch {
+      toast("That file is not a valid TRADELOG PRO backup.", true);
+    }
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-4" }, /* @__PURE__ */ React.createElement(Card, { title: "Trade history and statistics" }, /* @__PURE__ */ React.createElement("p", { className: "mute mb-3" }, "Uses the selected date range."), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React.createElement(Btn, { i: "FileText", onClick: () => run(() => save("tradelog-trades.csv", new Blob([Papa.unparse(rows(), { escapeFormulae: true })])), "CSV ready") }, "Export CSV"), /* @__PURE__ */ React.createElement(Btn, { i: "Sheet", onClick: () => run(excel, "Excel file ready") }, "Export Excel"), /* @__PURE__ */ React.createElement(Btn, { i: "ChartColumn", onClick: () => run(() => save("tradelog-statistics.csv", new Blob([Papa.unparse({ fields: ["statistic", "value"], data: pairs(shown) })])), "Statistics ready") }, "Export statistics"))), /* @__PURE__ */ React.createElement(Card, { title: "Monthly PDF report" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("input", { type: "month", "aria-label": "Report month", className: "field", value: month, onChange: (e) => setMonth(e.target.value) }), /* @__PURE__ */ React.createElement(Btn, { i: "FileDown", onClick: () => run(pdf, "PDF report ready") }, "Generate PDF"))), /* @__PURE__ */ React.createElement(Card, { title: "Backup and restore", className: "md:col-span-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(Btn, { i: "Download", onClick: () => run(() => {
+    const s = load();
+    return save(`tradelog-backup-${iso(/* @__PURE__ */ new Date())}.json`, new Blob([JSON.stringify({ trades: s.trades || [], cfg: s.cfg })]));
+  }, "Backup ready") }, "Back up saved data"), /* @__PURE__ */ React.createElement("label", { className: "btn cursor-pointer" }, /* @__PURE__ */ React.createElement(Icon, { n: "RotateCcw", s: 16 }), "Restore backup", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".json", className: "sr-only", onChange: onFile })))));
+}
+function Edit({ t, close, done, toast }) {
+  const [f, setF] = useState({ ...t, rr: t.rr ?? "" });
+  const attach = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1e3 / img.width), c = document.createElement("canvas");
+      c.width = img.width * k;
+      c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      setF((x) => ({ ...x, shot: c.toDataURL("image/jpeg", 0.7) }));
+    };
+    img.onerror = () => toast("That image could not be read.", true);
+    img.src = URL.createObjectURL(file);
+  };
+  const submit = () => {
+    const n = parseRow({ date: f.date, symbol: f.symbol, direction: f.side, entry: f.entry, exit: f.exit, pnl: f.pnl, rr: f.rr, notes: f.notes, screenshot: f.shot });
+    if (typeof n === "string" || String(f.pnl).trim() === "") return toast("Check the date, symbol, prices and P&L.", true);
+    done({ ...n, id: t.id, time: t.time });
+  };
+  return /* @__PURE__ */ React.createElement(Modal, { title: "Edit trade", close }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 gap-2" }, ["date", "symbol", "side", "entry", "exit", "pnl", "rr", "notes"].map((k) => /* @__PURE__ */ React.createElement("label", { key: k, className: "text-sm mute" }, k === "pnl" ? "P&L" : k === "rr" ? "Risk to reward" : k === "side" ? "Direction" : k[0].toUpperCase() + k.slice(1), k === "side" ? /* @__PURE__ */ React.createElement("select", { className: "field w-full", value: f.side, onChange: (e) => setF({ ...f, side: e.target.value }) }, /* @__PURE__ */ React.createElement("option", null, "Long"), /* @__PURE__ */ React.createElement("option", null, "Short")) : /* @__PURE__ */ React.createElement("input", { className: "field w-full", type: k === "date" ? "date" : "text", value: f[k], onChange: (e) => setF({ ...f, [k]: e.target.value }) })))), /* @__PURE__ */ React.createElement("label", { className: "block text-sm mute mt-3" }, "Screenshot", /* @__PURE__ */ React.createElement("input", { type: "file", accept: "image/*", onChange: attach, className: "block" })), f.shot && /* @__PURE__ */ React.createElement(Btn, { onClick: () => setF({ ...f, shot: "" }) }, "Remove screenshot"), /* @__PURE__ */ React.createElement("div", { className: "flex justify-end mt-3" }, /* @__PURE__ */ React.createElement(Btn, { kind: "primary", onClick: submit }, "Save changes")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+</script></body></html>
