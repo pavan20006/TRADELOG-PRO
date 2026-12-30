@@ -352,6 +352,48 @@ function Calendar({ trades, money, tone, setModal, mini, notes = {}, onBackup })
     return /* @__PURE__ */ React.createElement("button", { key: k, onClick: () => setModal({ day: k }), className: "day " + ((m.getDay() + i) % 7 % 6 === 0 ? "wk " : "") + (!d ? "" : d.pnl > 0 ? "g" : d.pnl < 0 ? "r" : "") }, /* @__PURE__ */ React.createElement("span", null, i + 1, notes[k]?.mood && " " + notes[k].mood.split(" ")[0], notes[k]?.note && " \u{1F4DD}"), d && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("b", { className: "block truncate " + tone(d.pnl) }, money(d.pnl)), /* @__PURE__ */ React.createElement("span", { className: "mute" }, d.n, "\xD7")));
   })));
 }
+function monthImage(month, t, money) {
+  const [y, mo] = month.split("-").map(Number), first = new Date(y, mo - 1, 1).getDay(), count = new Date(y, mo, 0).getDate(), days = group(t, 10), map = Object.fromEntries(days.map((d) => [d.key, d])), rows = Math.ceil((first + count) / 7);
+  const c = document.createElement("canvas");
+  c.width = 1400;
+  c.height = 330 + rows * 130;
+  const g = c.getContext("2d");
+  const box = (x, yy, w, h, fill, line) => {
+    g.fillStyle = fill;
+    g.fillRect(x, yy, w, h);
+    g.strokeStyle = line;
+    g.lineWidth = 2;
+    g.strokeRect(x, yy, w, h);
+  };
+  const text = (v, x, yy, size = 22, col = "#fff") => {
+    g.fillStyle = col;
+    g.font = `bold ${size}px Manrope, sans-serif`;
+    g.fillText(String(v), x, yy, size > 30 ? 250 : 185);
+  };
+  const tone = (v) => v > 0 ? "#00D6A0" : v < 0 ? "#FF365D" : "#fff";
+  g.fillStyle = "#09090F";
+  g.fillRect(0, 0, c.width, c.height);
+  text("TRADELOG PRO", 40, 55, 34, "#F72585");
+  text(new Date(y, mo - 1, 1).toLocaleString(void 0, { month: "long", year: "numeric" }), 300, 55, 28);
+  const total = sum(days.map((d) => d.pnl)), best = Math.max(...days.map((d) => d.pnl)), worst = Math.min(...days.map((d) => d.pnl));
+  [["Total P&L", money(total), tone(total)], ["Winning days", days.filter((d) => d.pnl > 0).length, "#00D6A0"], ["Losing days", days.filter((d) => d.pnl < 0).length, "#FF365D"], ["Best day", money(best), tone(best)], ["Worst day", money(worst), tone(worst)], ["Trades", t.length, "#fff"]].forEach(([l, v, col], i) => {
+    const x = 40 + i * 221;
+    box(x, 85, 210, 105, "#171722", "#29293A");
+    text(l, x + 16, 120, 18, "#A1A1B5");
+    text(v, x + 16, 165, 30, col);
+  });
+  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((d, i) => text(d, 40 + i * 190 + 12, 240, 20, i % 6 ? "#A1A1B5" : "#C026D3"));
+  for (let n = 1; n <= count; n++) {
+    const p = first + n - 1, x = 40 + p % 7 * 190, yy = 260 + Math.floor(p / 7) * 130, d = map[`${month}-${String(n).padStart(2, "0")}`], wk = p % 7 % 6 === 0;
+    box(x, yy, 180, 120, d?.pnl > 0 ? "#07352d" : d?.pnl < 0 ? "#3d1220" : wk ? "#2a1233" : "#171722", d?.pnl > 0 ? "#00D6A0" : d?.pnl < 0 ? "#FF365D" : wk ? "#C026D3" : "#29293A");
+    text(n, x + 12, yy + 30);
+    if (d) {
+      text(money(d.pnl), x + 12, yy + 72, 28, tone(d.pnl));
+      text(d.n + (d.n === 1 ? " trade" : " trades"), x + 12, yy + 102, 18, "#A1A1B5");
+    }
+  }
+  return new Promise((ok, no) => c.toBlob((b) => b ? ok(save(`tradelog-${month}.png`, b)) : no(Error("Could not create the image.")), "image/png"));
+}
 function Exports({ all, shown, run, money, restore, toast }) {
   const [month, setMonth] = useState(iso(/* @__PURE__ */ new Date()).slice(0, 7));
   const rows = () => {
@@ -383,6 +425,11 @@ function Exports({ all, shown, run, money, restore, toast }) {
     [...t].sort((a, b) => a.date.localeCompare(b.date)).forEach((x) => line(`${x.date}   ${x.symbol}   ${x.side}   ${x.entry} to ${x.exit}   P&L ${x.pnl}`));
     return save(`tradelog-${month}.pdf`, d.output("blob"));
   };
+  const image = () => {
+    const t = all.filter((x) => x.date.startsWith(month));
+    if (!t.length) throw Error("No trades in that month.");
+    return monthImage(month, t, money);
+  };
   const excel = () => {
     const w = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(w, XLSX.utils.json_to_sheet(rows().map(({ screenshot, ...r }) => r)), "Trades");
@@ -400,7 +447,7 @@ function Exports({ all, shown, run, money, restore, toast }) {
       toast("That file is not a valid TRADELOG PRO backup.", true);
     }
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-4" }, /* @__PURE__ */ React.createElement(Card, { title: "Trade history and statistics" }, /* @__PURE__ */ React.createElement("p", { className: "mute mb-3" }, "Uses the selected date range."), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React.createElement(Btn, { i: "FileText", onClick: () => run(() => save("tradelog-trades.csv", new Blob([Papa.unparse(rows(), { escapeFormulae: true })])), "CSV ready") }, "Export CSV"), /* @__PURE__ */ React.createElement(Btn, { i: "Sheet", onClick: () => run(excel, "Excel file ready") }, "Export Excel"), /* @__PURE__ */ React.createElement(Btn, { i: "ChartColumn", onClick: () => run(() => save("tradelog-statistics.csv", new Blob([Papa.unparse({ fields: ["statistic", "value"], data: pairs(shown) })])), "Statistics ready") }, "Export statistics"))), /* @__PURE__ */ React.createElement(Card, { title: "Monthly PDF report" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("input", { type: "month", "aria-label": "Report month", className: "field", value: month, onChange: (e) => setMonth(e.target.value) }), /* @__PURE__ */ React.createElement(Btn, { i: "FileDown", onClick: () => run(pdf, "PDF report ready") }, "Generate PDF"))), /* @__PURE__ */ React.createElement(Card, { title: "Backup and restore", className: "md:col-span-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(Btn, { i: "Download", onClick: () => run(() => {
+  return /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-4" }, /* @__PURE__ */ React.createElement(Card, { title: "Trade history and statistics" }, /* @__PURE__ */ React.createElement("p", { className: "mute mb-3" }, "Uses the selected date range."), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React.createElement(Btn, { i: "FileText", onClick: () => run(() => save("tradelog-trades.csv", new Blob([Papa.unparse(rows(), { escapeFormulae: true })])), "CSV ready") }, "Export CSV"), /* @__PURE__ */ React.createElement(Btn, { i: "Sheet", onClick: () => run(excel, "Excel file ready") }, "Export Excel"), /* @__PURE__ */ React.createElement(Btn, { i: "ChartColumn", onClick: () => run(() => save("tradelog-statistics.csv", new Blob([Papa.unparse({ fields: ["statistic", "value"], data: pairs(shown) })])), "Statistics ready") }, "Export statistics"))), /* @__PURE__ */ React.createElement(Card, { title: "Monthly report: PDF or image" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("input", { type: "month", "aria-label": "Report month", className: "field", value: month, onChange: (e) => setMonth(e.target.value) }), /* @__PURE__ */ React.createElement(Btn, { i: "FileDown", onClick: () => run(pdf, "PDF report ready") }, "Generate PDF"), /* @__PURE__ */ React.createElement(Btn, { i: "Image", onClick: () => run(image, "Image ready") }, "Save as image"))), /* @__PURE__ */ React.createElement(Card, { title: "Backup and restore", className: "md:col-span-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(Btn, { i: "Download", onClick: () => run(() => {
     const s = load();
     return save(`tradelog-backup-${iso(/* @__PURE__ */ new Date())}.json`, new Blob([JSON.stringify({ trades: s.trades || [], cfg: s.cfg, journal: loadNotes() })]));
   }, "Backup ready") }, "Back up saved data"), /* @__PURE__ */ React.createElement("label", { className: "btn cursor-pointer" }, /* @__PURE__ */ React.createElement(Icon, { n: "RotateCcw", s: 16 }), "Restore backup", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".json", className: "sr-only", onChange: onFile })))));
